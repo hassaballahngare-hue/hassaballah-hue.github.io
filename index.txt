@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hassaballah | IT Student Portfolio</title>
+  <meta name="description" content="Portfolio of Hassaballah, IT student at UTHM, Malaysia. Looking for an IT internship or freelance work.">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #111c33;
+      --card: #16223d;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --border: #24314f;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(1050px, 90%); margin: 0 auto; }
+
+    /* Navigation */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
+    .logo { font-weight: 700; font-size: 1.15rem; color: var(--text); }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 22px; }
+    nav ul a { color: var(--muted); font-size: 0.95rem; }
+    nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 90px 0 70px; }
+    .hero .container { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+    .tag {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); color: var(--accent);
+      font-size: 0.85rem; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.08rem; margin-bottom: 28px; max-width: 560px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid var(--accent); transition: 0.2s;
+    }
+    .btn.primary { background: var(--accent); color: #0b1220; }
+    .btn.primary:hover { background: #7dd3fc; text-decoration: none; }
+    .btn.ghost { color: var(--accent); }
+    .btn.ghost:hover { background: rgba(56, 189, 248, 0.1); text-decoration: none; }
+
+    /* Photo placeholder */
+    .photo {
+      width: 100%; max-width: 300px; aspect-ratio: 1; margin: 0 auto;
+      border-radius: 50%; border: 3px solid var(--accent);
+      background: linear-gradient(135deg, var(--card), var(--bg-alt));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.9rem; text-align: center; overflow: hidden;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Sections */
+    section { padding: 70px 0; }
+    section.alt { background: var(--bg-alt); }
+    h2 { font-size: 1.9rem; margin-bottom: 10px; }
+    h2::after {
+      content: ""; display: block; width: 50px; height: 4px; margin-top: 8px;
+      border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+    .lead { color: var(--muted); margin: 18px 0 30px; max-width: 720px; }
+
+    .grid { display: grid; gap: 20px; }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; transition: 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.96rem; }
+    .icon { font-size: 1.7rem; margin-bottom: 10px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      font-size: 0.8rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(167, 139, 250, 0.14); color: #c4b5fd;
+    }
+    .status { font-size: 0.8rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Timeline */
+    .timeline { border-left: 2px solid var(--border); padding-left: 24px; }
+    .item { position: relative; margin-bottom: 28px; }
+    .item::before {
+      content: ""; position: absolute; left: -31px; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
+    }
+    .item h3 { font-size: 1.08rem; }
+    .item .where { color: var(--accent); font-size: 0.9rem; margin-bottom: 4px; }
+    .item p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Languages */
+    .lang { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.95rem; }
+    .bar { height: 8px; border-radius: 4px; background: var(--border); margin-bottom: 16px; overflow: hidden; }
+    .bar div { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact .lead { margin-left: auto; margin-right: auto; }
+    .contact .btns { justify-content: center; }
+
+    footer { padding: 26px 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+
+    /* Mobile */
+    @media (max-width: 820px) {
+      .hero .container, .grid.two, .grid.three { grid-template-columns: 1fr; }
+      .hero { padding: 50px 0; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .btns { justify-content: center; }
+      .photo { max-width: 210px; order: -1; }
+      nav ul { gap: 14px; }
+      nav ul li.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="#home" class="logo">Hassaballah<span>.</span></a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li class="hide-sm"><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="container">
+      <div>
+        <span class="tag">Open to IT internships &amp; freelance work</span>
+        <h1>Hi, I'm Hassaballah.<br><span class="grad">IT student &amp; builder.</span></h1>
+        <p>IT student at Universiti Tun Hussein Onn Malaysia (UTHM), originally from Chad. Former science teacher, now turning my love of problem-solving into technology: web, data, networking and IoT for real-world impact.</p>
+        <div class="btns">
+          <a href="#projects" class="btn primary">See my projects</a>
+          <a href="#contact" class="btn ghost">Contact me</a>
+        </div>
+      </div>
+      <div class="photo"><img src="photo.jpg" alt="Hassaballah"></div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section class="alt" id="about">
+    <div class="container">
+      <h2>About me</h2>
+      <p class="lead">I started my career in science and education as a teaching assistant and science teacher. Teaching taught me to explain complex ideas simply, stay patient and work with people. Today I study Information Technology in Malaysia and I am looking for an internship or freelance projects where I can learn fast and bring value.</p>
+      <div class="grid three">
+        <div class="card">
+          <div class="icon">🎓</div>
+          <h3>Education</h3>
+          <p>IT student at Universiti Tun Hussein Onn Malaysia (UTHM).</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌍</div>
+          <h3>International</h3>
+          <p>From Chad, based in Malaysia. Comfortable working in multicultural teams.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💡</div>
+          <h3>Teacher mindset</h3>
+          <p>Clear communication, structured thinking and a habit of learning by doing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <h2>Skills</h2>
+      <p class="lead">Tools and topics I work with in my studies and projects.</p>
+      <div class="grid three">
+        <div class="card">
+          <div class="icon">💻</div>
+          <h3>Programming &amp; Web</h3>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">JavaScript</span>
+            <span class="chip">HTML &amp; CSS</span><span class="chip">SQL</span>
+            <span class="chip">Web development</span><span class="chip">Mobile apps</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon">🌐</div>
+          <h3>Networking &amp; Security</h3>
+          <div class="chips">
+            <span class="chip">Cisco / CCNA topics</span><span class="chip">Network basics</span>
+            <span class="chip">Information security</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>Data &amp; Analysis</h3>
+          <div class="chips">
+            <span class="chip">Databases</span><span class="chip">Statistics</span><span class="chip">Excel</span>
+            <span class="chip">Tableau</span><span class="chip">Decision support</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon">🛠️</div>
+          <h3>Software Engineering</h3>
+          <div class="chips">
+            <span class="chip">Data structures</span><span class="chip">Software engineering</span>
+            <span class="chip">Git &amp; GitHub</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon">🎨</div>
+          <h3>Design</h3>
+          <div class="chips">
+            <span class="chip">Canva</span>
+            <span class="chip">Presentations</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="icon">📡</div>
+          <h3>IoT (learning)</h3>
+          <div class="chips">
+            <span class="chip">Sensors</span><span class="chip">pH / temperature / conductivity</span>
+            <span class="chip">Prototyping</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="alt" id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <p class="lead">A few things I am building and have built.</p>
+      <div class="grid two">
+        <div class="card">
+          <span class="status">Final year project</span>
+          <h3>MediConnect</h3>
+          <p>My final year project at UTHM. Full details coming soon.</p>
+        </div>
+        <div class="card">
+          <span class="status">In progress · prototype</span>
+          <h3>Lake Fitri Water Monitoring (IoT)</h3>
+          <p>An IoT project to monitor water pollution at Lake Fitri in Chad, near a gold-mining area. Low-cost sensors measure pH, conductivity and temperature to give early warnings to local communities. Starting small, built to scale.</p>
+          <div class="chips"><span class="chip">IoT</span><span class="chip">Sensors</span><span class="chip">Environment</span></div>
+        </div>
+        <div class="card">
+          <span class="status">Projects</span>
+          <h3>Web &amp; Mobile Apps</h3>
+          <p>Websites and mobile applications I have developed, from the interface to the features that make them useful.</p>
+          <div class="chips"><span class="chip">Web development</span><span class="chip">Mobile apps</span></div>
+        </div>
+        <div class="card">
+          <span class="status">Training &amp; practice</span>
+          <h3>Database Design</h3>
+          <p>Designing and building databases that store, organize and serve the data behind applications.</p>
+          <div class="chips"><span class="chip">Databases</span><span class="chip">SQL</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="grid two">
+        <div>
+          <h2>Experience</h2>
+          <div class="timeline" style="margin-top:30px">
+            <div class="item">
+              <h3>IT Student</h3>
+              <div class="where">Universiti Tun Hussein Onn Malaysia · present</div>
+              <p>Networking, data structures, software engineering, information security, statistics and decision support systems.</p>
+            </div>
+            <div class="item">
+              <h3>Science Teacher</h3>
+              <p>Taught science lessons, prepared materials and supported students' learning.</p>
+            </div>
+            <div class="item">
+              <h3>Teaching Assistant</h3>
+              <p>Supported teachers in class and helped students with practical work.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h2>Languages</h2>
+          <div style="margin-top:30px">
+            <div class="lang"><span>French</span><span>Fluent</span></div>
+            <div class="bar"><div style="width:95%"></div></div>
+            <div class="lang"><span>English</span><span>Professional</span></div>
+            <div class="bar"><div style="width:80%"></div></div>
+            <div class="lang"><span>Arabic</span><span>Fluent</span></div>
+            <div class="bar"><div style="width:95%"></div></div>
+            <div class="lang"><span>Spanish</span><span>Basic (learning)</span></div>
+            <div class="bar"><div style="width:25%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="alt contact" id="contact">
+    <div class="container">
+      <h2 style="display:inline-block">Let's work together</h2>
+      <p class="lead">I'm looking for an IT internship or freelance projects. Feel free to reach out through GitHub.</p>
+      <div class="btns">
+        <a href="https://github.com/YOUR-USERNAME" class="btn primary" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Hassaballah · Built with HTML &amp; CSS, hosted on GitHub Pages
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
